@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mets Admin - Mod Application 🛡️</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .discord-bg {
+            background-color: #313338;
+        }
+        .discord-dark {
+            background-color: #1e1f22;
+        }
+        .discord-input {
+            background-color: #1e1f22;
+            border: none;
+            color: #dbdee1;
+        }
+        .discord-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #5865f2;
+        }
+        .discord-btn {
+            background-color: #5865f2;
+        }
+        .discord-btn:hover {
+            background-color: #4752c4;
+        }
+        .discord-text {
+            color: #dbdee1;
+        }
+        .discord-muted {
+            color: #949ba4;
+        }
+        .discord-label {
+            color: #b5bac1;
+        }
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #2b2d31;
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #1a1b1e;
+            border-radius: 4px;
+        }
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #5865f2, 0 0 10px #5865f2; }
+            to { box-shadow: 0 0 10px #5865f2, 0 0 20px #5865f2, 0 0 30px #5865f2; }
+        }
+    </style>
+</head>
+<body class="discord-dark min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-lg">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <div class="flex justify-center mb-4">
+                <div class="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center glow">
+                    <span class="text-4xl">🛡️</span>
+                </div>
+            </div>
+            <h1 class="text-2xl font-bold discord-text">Mets Admin - Mod Application</h1>
+            <p class="discord-muted mt-2 text-sm">So you think you have what it takes? 💪</p>
+            <p class="text-xs text-indigo-400 mt-1 italic">"With great power comes great responsibility to mute people"</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="discord-bg rounded-lg p-6 shadow-xl">
+            <form id="modAppForm" class="space-y-5">
+                <!-- Discord Username -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Discord Username <span class="text-red-400">*</span>
+                    </label>
+                    <input type="text" id="username" required placeholder="FutureMod#0001"
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500">
+                    <p class="text-xs discord-muted mt-1">The name that will strike fear into rule breakers 😈</p>
+                </div>
+
+                <!-- User ID -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        User ID <span class="text-red-400">*</span>
+                    </label>
+                    <input type="text" id="userId" required placeholder="123456789012345678"
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500">
+                    <p class="text-xs discord-muted mt-1">Your future legendary mod ID 🔢</p>
+                </div>
+
+                <!-- Age -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Age <span class="text-red-400">*</span>
+                    </label>
+                    <input type="number" id="age" required min="13" max="99" placeholder="69"
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500">
+                    <p class="text-xs discord-muted mt-1">Must be old enough to say "back in my day" 👴</p>
+                </div>
+
+                <!-- Timezone -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Timezone <span class="text-red-400">*</span>
+                    </label>
+                    <input type="text" id="timezone" required placeholder="EST / PST / GMT+2 / Moon Time"
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500">
+                    <p class="text-xs discord-muted mt-1">So we know when to wake you up for drama 🌍</p>
+                </div>
+
+                <!-- How long in server -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        How long have you been in Mets? <span class="text-red-400">*</span>
+                    </label>
+                    <select id="timeInServer" required
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm cursor-pointer">
+                        <option value="" disabled selected>Select your veteran status 🎖️</option>
+                        <option value="less1month">📅 Less than 1 month (speedrunning mod any%)</option>
+                        <option value="1-3months">📆 1-3 months (getting comfortable)</option>
+                        <option value="3-6months">🗓️ 3-6 months (seen some stuff)</option>
+                        <option value="6-12months">📊 6-12 months (basically furniture)</option>
+                        <option value="1year+">🏆 1+ year (OG status unlocked)</option>
+                        <option value="day1">👑 Day 1 member (legendary)</option>
+                    </select>
+                    <p class="text-xs discord-muted mt-1">Lurkers who just joined yesterday, we see you 👀</p>
+                </div>
+
+                <!-- Previous Mod Experience -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Previous Mod Experience 📋
+                    </label>
+                    <textarea id="experience" rows="3"
+                        placeholder="I was a mod in my mom's Facebook group (very strict rules)..."
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500 resize-none"></textarea>
+                    <p class="text-xs discord-muted mt-1">"Discord mod for my Minecraft server" counts... barely 😂</p>
+                </div>
+
+                <!-- Why do you want to be mod -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Why do you want to be a Mod? <span class="text-red-400">*</span>
+                    </label>
+                    <textarea id="whyMod" required rows="4"
+                        placeholder="Because I crave power... I mean, I want to help the community! 😇"
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500 resize-none"></textarea>
+                    <p class="text-xs discord-muted mt-1"><span id="charCount1">0</span>/500 characters - "for the ban hammer" is not a valid answer ⚒️</p>
+                </div>
+
+                <!-- What would you bring -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        What would you bring to the team? <span class="text-red-400">*</span>
+                    </label>
+                    <textarea id="whatBring" required rows="3"
+                        placeholder="My incredible ability to stay awake at 3am and catch rule breakers..."
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500 resize-none"></textarea>
+                    <p class="text-xs discord-muted mt-1"><span id="charCount2">0</span>/500 characters - Pizza and snacks are acceptable answers 🍕</p>
+                </div>
+
+                <!-- Scenario Question -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        🎭 Scenario: Someone is spamming the N-word in general. What do you do? <span class="text-red-400">*</span>
+                    </label>
+                    <textarea id="scenario" required rows="3"
+                        placeholder="I would..."
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500 resize-none"></textarea>
+                    <p class="text-xs discord-muted mt-1">Hint: "Join them" is the wrong answer 🚫</p>
+                </div>
+
+                <!-- Activity Level -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        How active are you? <span class="text-red-400">*</span>
+                    </label>
+                    <select id="activity" required
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm cursor-pointer">
+                        <option value="" disabled selected>Be honest... 🤥</option>
+                        <option value="allday">🔥 24/7 (Discord is my life)</option>
+                        <option value="veryactive">💪 Very active (multiple hours daily)</option>
+                        <option value="active">👍 Active (few hours daily)</option>
+                        <option value="moderate">😐 Moderate (few times a week)</option>
+                        <option value="casual">🐢 Casual (when I remember Discord exists)</option>
+                        <option value="ghost">👻 Ghost (I'll be more active if I'm mod, I promise!)</option>
+                    </select>
+                    <p class="text-xs discord-muted mt-1">We will fact-check this with your message history 📊</p>
+                </div>
+
+                <!-- Hours Available -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Hours Available Per Day 🕐
+                    </label>
+                    <input type="text" id="hoursAvailable" placeholder="25 hours (yes, I found an extra hour)"
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500">
+                    <p class="text-xs discord-muted mt-1">Sleep is for the weak, mods don't need rest 😴</p>
+                </div>
+
+                <!-- Have you been banned -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Have you ever been banned/punished in Mets? <span class="text-red-400">*</span>
+                    </label>
+                    <select id="beenBanned" required
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm cursor-pointer">
+                        <option value="" disabled selected>Confession time... 🙏</option>
+                        <option value="never">😇 Never (I'm literally an angel)</option>
+                        <option value="warned">⚠️ Just warnings (I was young and foolish)</option>
+                        <option value="muted">🤐 Muted once or twice (I talk too much)</option>
+                        <option value="kicked">👢 Kicked (it was a misunderstanding!)</option>
+                        <option value="tempbanned">⏰ Temp banned (I've reformed!)</option>
+                        <option value="permabanned">💀 Perma banned (but I appealed, I'm good now)</option>
+                    </select>
+                    <p class="text-xs discord-muted mt-1">Lying here is an instant rejection speedrun 🏃</p>
+                </div>
+
+                <!-- Anything else -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Anything else we should know? 🤔
+                    </label>
+                    <textarea id="anythingElse" rows="2"
+                        placeholder="I can juggle, do a backflip, and recite the server rules backwards..."
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500 resize-none"></textarea>
+                    <p class="text-xs discord-muted mt-1">Fun facts, hidden talents, or your best joke 🎪</p>
+                </div>
+
+                <!-- Meme Question -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Rate your meme game 1-10 🐸
+                    </label>
+                    <input type="range" id="memeGame" min="1" max="10" value="5" 
+                        class="w-full accent-indigo-500 cursor-pointer">
+                    <div class="flex justify-between text-xs discord-muted mt-1">
+                        <span>1 (Boomer)</span>
+                        <span id="memeValue" class="text-indigo-400 font-bold">5</span>
+                        <span>10 (Dank Lord)</span>
+                    </div>
+                </div>
+
+                <!-- Acknowledgment -->
+                <div class="flex items-start gap-3 pt-2">
+                    <input type="checkbox" id="acknowledge" required
+                        class="mt-1 w-4 h-4 rounded cursor-pointer accent-indigo-500">
+                    <label for="acknowledge" class="text-sm discord-muted cursor-pointer">
+                        I promise to use my mod powers for good (mostly), not abuse the ban hammer, and accept that being a mod means I'll never touch grass again. 🌱❌
+                    </label>
+                </div>
+
+                <!-- Secret Password -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase mb-2 discord-label">
+                        Secret Password (if you know it) 🤫
+                    </label>
+                    <input type="text" id="secretPassword" placeholder="Only real ones know..."
+                        class="w-full px-3 py-2.5 rounded discord-input text-sm placeholder-gray-500">
+                    <p class="text-xs discord-muted mt-1">This may or may not boost your application 👀</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn"
+                    class="w-full discord-btn text-white font-medium py-2.5 rounded transition-colors duration-200 mt-4 flex items-center justify-center gap-2">
+                    <span>🛡️</span>
+                    <span>Submit Application & Await Judgment</span>
+                    <span>🛡️</span>
+                </button>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden text-center py-8">
+                <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-4xl">🎉</span>
+                </div>
+                <h3 class="text-xl font-semibold discord-text mb-2">Application Submitted!</h3>
+                <p class="discord-muted text-sm">Your mod application has been sent to the shadow realm... I mean, the admin team.</p>
+                <p class="discord-muted text-sm mt-2">Application ID: <span id="appId" class="text-indigo-400 font-mono"></span></p>
+                <p class="text-xs text-yellow-400 mt-3">📁 A file has been downloaded! Send it to an admin to seal your fate!</p>
+                <div class="mt-4 p-3 rounded bg-gray-800 text-left">
+                    <p class="text-xs discord-muted mb-1">While you wait for our decision:</p>
+                    <ul class="text-xs discord-muted list-disc list-inside space-y-1">
+                        <li>Practice saying "Read the rules" 📖</li>
+                        <li>Start developing your god complex 👑</li>
+                        <li>Say goodbye to your sleep schedule 😴</li>
+                        <li>Learn the art of the timeout ⏰</li>
+                    </ul>
+                </div>
+                <button onclick="resetForm()" class="mt-6 discord-btn text-white font-medium py-2 px-6 rounded transition-colors duration-200">
+                    Apply Again? (Desperate much?) 🔄
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-xs discord-muted mt-6">
+            Questions? DM an admin (they're always watching) 👁️
+        </p>
+        <p class="text-center text-xs text-indigo-400 mt-2">
+            Mets Admin Team © 2024 - "We don't need more mods, but apply anyway"
+        </p>
+    </div>
+
+    <script>
+        // Character counters
+        const whyMod = document.getElementById('whyMod');
+        const whatBring = document.getElementById('whatBring');
+        const charCount1 = document.getElementById('charCount1');
+        const charCount2 = document.getElementById('charCount2');
+        
+        whyMod.addEventListener('input', () => {
+            const count = whyMod.value.length;
+            charCount1.textContent = count;
+            if (count > 500) {
+                charCount1.classList.add('text-red-400');
+                whyMod.value = whyMod.value.substring(0, 500);
+                charCount1.textContent = 500;
+            } else {
+                charCount1.classList.remove('text-red-400');
+            }
+        });
+
+        whatBring.addEventListener('input', () => {
+            const count = whatBring.value.length;
+            charCount2.textContent = count;
+            if (count > 500) {
+                charCount2.classList.add('text-red-400');
+                whatBring.value = whatBring.value.substring(0, 500);
+                charCount2.textContent = 500;
+            } else {
+                charCount2.classList.remove('text-red-400');
+            }
+        });
+
+        // Meme slider
+        const memeSlider = document.getElementById('memeGame');
+        const memeValue = document.getElementById('memeValue');
+        memeSlider.addEventListener('input', () => {
+            memeValue.textContent = memeSlider.value;
+        });
+
+        // Form submission
+        document.getElementById('modAppForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '🛡️ Sending to the Council... 🛡️';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Generate application ID
+                const appId = 'METS-MOD-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+                document.getElementById('appId').textContent = appId;
+                
+                // Gather form data
+                const username = document.getElementById('username').value;
+                const odrejId = document.getElementById('userId').value;
+                const age = document.getElementById('age').value;
+                const timezone = document.getElementById('timezone').value;
+                const timeInServer = document.getElementById('timeInServer').value;
+                const experience = document.getElementById('experience').value || 'No previous experience (fresh meat)';
+                const whyModText = document.getElementById('whyMod').value;
+                const whatBringText = document.getElementById('whatBring').value;
+                const scenario = document.getElementById('scenario').value;
+                const activity = document.getElementById('activity').value;
+                const hoursAvailable = document.getElementById('hoursAvailable').value || 'Not specified';
+                const beenBanned = document.getElementById('beenBanned').value;
+                const anythingElse = document.getElementById('anythingElse').value || 'Nothing additional';
+                const memeGame = document.getElementById('memeGame').value;
+                const secretPassword = document.getElementById('secretPassword').value || 'Did not know the password 😔';
+                
+                // Create file content
+                const fileContent = `
+╔══════════════════════════════════════════════════════════════════╗
+║             🛡️ METS ADMIN - MOD APPLICATION 🛡️                  ║
+║              "I promise I won't abuse my power"                   ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📋 APPLICATION ID: ${appId}
+📅 Submitted: ${new Date().toLocaleString()}
+
+════════════════════════════════════════════════════════════════════
+                       APPLICANT PROFILE
+════════════════════════════════════════════════════════════════════
+
+👤 Discord Username: ${username}
+🔢 User ID: ${odrejId}
+🎂 Age: ${age}
+🌍 Timezone: ${timezone}
+⏰ Time in Mets: ${timeInServer}
+📊 Activity Level: ${activity}
+🕐 Hours Available: ${hoursAvailable}
+🐸 Meme Game Rating: ${memeGame}/10
+
+════════════════════════════════════════════════════════════════════
+                    PREVIOUS MOD EXPERIENCE
+════════════════════════════════════════════════════════════════════
+
+${experience}
+
+════════════════════════════════════════════════════════════════════
+                    WHY DO YOU WANT TO BE MOD?
+════════════════════════════════════════════════════════════════════
+
+${whyModText}
+
+════════════════════════════════════════════════════════════════════
+                  WHAT WOULD YOU BRING TO THE TEAM?
+════════════════════════════════════════════════════════════════════
+
+${whatBringText}
+
+════════════════════════════════════════════════════════════════════
+                      SCENARIO RESPONSE
+            (Someone spamming slurs in general chat)
+════════════════════════════════════════════════════════════════════
+
+${scenario}
+
+════════════════════════════════════════════════════════════════════
+                      CRIMINAL RECORD
+════════════════════════════════════════════════════════════════════
+
+Previous punishments in Mets: ${beenBanned}
+
+════════════════════════════════════════════════════════════════════
+                      ADDITIONAL INFO
+════════════════════════════════════════════════════════════════════
+
+${anythingElse}
+
+════════════════════════════════════════════════════════════════════
+                    SECRET PASSWORD ATTEMPT
+════════════════════════════════════════════════════════════════════
+
+${secretPassword}
+
+════════════════════════════════════════════════════════════════════
+                       ADMIN NOTES
+            (For internal use - leave feedback below)
+════════════════════════════════════════════════════════════════════
+
+[ ] APPROVED - Welcome to the team! 🎉
+[ ] DENIED - Better luck next time 💀
+[ ] WATCHLIST - Keep an eye on this one 👀
+[ ] INSTANT BAN - How did they even apply? 🔨
+
+Notes:
+_________________________________________________________________
+_________________________________________________________________
+_________________________________________________________________
+
+════════════════════════════════════════════════════════════════════
+      Mets Admin Team © 2024 - "Mods are just built different" 💪
+════════════════════════════════════════════════════════════════════
+`;
+                
+                // Create and download file
+                const blob = new Blob([fileContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'send this to mod.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // Show success message
+                document.getElementById('modAppForm').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                
+                submitBtn.innerHTML = '<span>🛡️</span><span>Submit Application & Await Judgment</span><span>🛡️</span>';
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('modAppForm').reset();
+            document.getElementById('modAppForm').classList.remove('hidden');
+            document.getElementById('successMessage').classList.add('hidden');
+            charCount1.textContent = '0';
+            charCount2.textContent = '0';
+            memeValue.textContent = '5';
+        }
+
+        // Fun console message
+        console.log('%c🛡️ METS ADMIN MOD RECRUITMENT 🛡️', 'color: #5865F2; font-size: 24px; font-weight: bold;');
+        console.log('%cThink you have what it takes? 💪', 'color: #57F287; font-size: 14px;');
+        console.log('%cPro tip: Bribing with Nitro works 60% of the time 😏', 'color: #FEE75C; font-size: 12px;');
+    </script>
+</body>
+</html>
